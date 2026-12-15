@@ -34,7 +34,7 @@ public static class OfficialImageCatalog
             "Fedora Workstation" => ResolveFedora(choice),
             "Debian" => ResolveDebian(choice),
             "openSUSE" => ResolveOpenSuse(choice),
-            _ => throw new ArgumentOutOfRangeException(nameof(choice), "This operating system does not have a supported image download.")
+            _ => throw new ArgumentOutOfRangeException(nameof(choice), "此操作系统没有受支持的镜像下载方案。")
         };
     }
 
@@ -45,7 +45,7 @@ public static class OfficialImageCatalog
             "26.04 LTS" => "26.04",
             "26.10" => "26.10",
             "24.04 LTS" => "24.04",
-            _ => throw new ArgumentOutOfRangeException(nameof(choice), "Unsupported Ubuntu release.")
+            _ => throw new ArgumentOutOfRangeException(nameof(choice), "不支持的 Ubuntu 发行版本。")
         };
         string imageName = version == "24.04"
             ? "ubuntu-24.04.5.1-desktop-amd64.iso"
@@ -70,16 +70,16 @@ public static class OfficialImageCatalog
     {
         string edition = choice.DesktopEnvironment switch
         {
-            "Cinnamon" => "cinnamon",
+            "Cinnamon（肉桂）" => "cinnamon",
             "MATE" => "mate",
             "Xfce" => "xfce",
-            _ => throw new ArgumentOutOfRangeException(nameof(choice), "Unsupported Linux Mint edition.")
+            _ => throw new ArgumentOutOfRangeException(nameof(choice), "不支持的 Linux Mint 桌面版本。")
         };
 
         string version = choice.Version switch
         {
             "22.3" => "22.3",
-            _ => throw new ArgumentOutOfRangeException(nameof(choice), "Unsupported Linux Mint release.")
+            _ => throw new ArgumentOutOfRangeException(nameof(choice), "不支持的 Linux Mint 发行版本。")
         };
 
         Uri imageDirectory = Https($"https://mirrors.edge.kernel.org/linuxmint/stable/{version}/");
@@ -105,7 +105,7 @@ public static class OfficialImageCatalog
         {
             "x86_64" => "x86_64",
             "ARM64" => "aarch64",
-            _ => throw new ArgumentOutOfRangeException(nameof(choice), "Unsupported Fedora architecture.")
+            _ => throw new ArgumentOutOfRangeException(nameof(choice), "不支持的 Fedora 架构。")
         };
 
         string imageName = architecture == "x86_64"
@@ -136,12 +136,12 @@ public static class OfficialImageCatalog
         {
             "GNOME" => "gnome",
             "KDE Plasma" => "kde",
-            "Cinnamon" => "cinnamon",
+            "Cinnamon（肉桂）" => "cinnamon",
             "LXDE" => "lxde",
             "LXQt" => "lxqt",
             "MATE" => "mate",
             "Xfce" => "xfce",
-            _ => throw new ArgumentOutOfRangeException(nameof(choice), "Unsupported Debian desktop image.")
+            _ => throw new ArgumentOutOfRangeException(nameof(choice), "不支持的 Debian 桌面镜像。")
         };
 
         Uri directory = Https("https://cdimage.debian.org/debian-cd/current-live/amd64/iso-hybrid/");
@@ -179,7 +179,7 @@ public static class OfficialImageCatalog
         }
         else
         {
-            throw new ArgumentOutOfRangeException(nameof(choice), "Unsupported openSUSE release.");
+            throw new ArgumentOutOfRangeException(nameof(choice), "不支持的 openSUSE 发行版本。");
         }
 
         Uri directory = Https(path);
@@ -238,7 +238,7 @@ public static class OfficialImageCatalog
         var uri = new Uri(value, UriKind.Absolute);
         if (uri.Scheme != Uri.UriSchemeHttps)
         {
-            throw new InvalidOperationException("Official download sources must use HTTPS.");
+            throw new InvalidOperationException("官方下载来源必须使用 HTTPS。");
         }
 
         return uri;

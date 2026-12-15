@@ -45,7 +45,7 @@ public sealed class ImagePreparationService
         string? directory = Path.GetDirectoryName(fullDestination);
         if (string.IsNullOrEmpty(directory) || !Directory.Exists(directory))
         {
-            throw new DirectoryNotFoundException("Choose an existing folder for the downloaded image.");
+            throw new DirectoryNotFoundException("请选择一个已存在的文件夹用于保存镜像。");
         }
 
         IReadOnlySet<string> approvedHosts = ValidateSource(source);
@@ -117,7 +117,7 @@ public sealed class ImagePreparationService
         ArgumentNullException.ThrowIfNull(source);
         if (!ApprovedSourceHosts.TryGetValue(source.Distribution, out IReadOnlySet<string>? approvedHosts))
         {
-            throw new InvalidOperationException("This distribution does not have an approved official download route.");
+            throw new InvalidOperationException("此发行版没有已批准的官方下载路径。");
         }
 
         foreach (Uri uri in new[] { source.ImageUri, source.ManifestUri, source.SignatureUri }.Concat(source.PublicKeyUris))
@@ -128,13 +128,13 @@ public sealed class ImagePreparationService
                 !approvedHosts.Contains(uri.Host))
             {
                 throw new InvalidOperationException(
-                    $"The configured {source.Distribution} source is outside the approved HTTPS publisher/key hosts.");
+                    $"配置的 {source.Distribution} 来源不在已批准的 HTTPS 发行商或密钥主机范围内。");
             }
         }
 
         if (source.TrustedFingerprints.Count == 0)
         {
-            throw new InvalidOperationException("No trusted publisher signing key is configured for this image.");
+            throw new InvalidOperationException("此镜像未配置受信任的发行商签名密钥。");
         }
 
         return approvedHosts;
@@ -156,7 +156,7 @@ public sealed class ImagePreparationService
         response.EnsureSuccessStatusCode();
         if (response.Content.Headers.ContentLength is > MetadataLimitBytes)
         {
-            throw new InvalidDataException("A publisher metadata file exceeded the safety limit.");
+            throw new InvalidDataException("发行商元数据文件超过安全限制。");
         }
 
         await using Stream input = await response.Content.ReadAsStreamAsync(metadataTimeout.Token);
@@ -167,7 +167,7 @@ public sealed class ImagePreparationService
         {
             if (output.Length + read > MetadataLimitBytes)
             {
-                throw new InvalidDataException("A publisher metadata file exceeded the safety limit.");
+                throw new InvalidDataException("发行商元数据文件超过安全限制。");
             }
 
             output.Write(buffer, 0, read);
@@ -195,7 +195,7 @@ public sealed class ImagePreparationService
         long? totalBytes = response.Content.Headers.ContentLength;
         if (totalBytes is > MaximumImageBytes)
         {
-            throw new InvalidDataException("The selected download is larger than the supported 16 GiB safety limit.");
+            throw new InvalidDataException("所选下载超过支持的 16 GiB 安全限制。");
         }
 
         CheckAvailableSpace(temporaryPath, totalBytes);
@@ -217,7 +217,7 @@ public sealed class ImagePreparationService
         {
             if (bytesReceived + read > MaximumImageBytes)
             {
-                throw new InvalidDataException("The selected download exceeded the supported 16 GiB safety limit.");
+                throw new InvalidDataException("所选下载超过支持的 16 GiB 安全限制。");
             }
 
             await output.WriteAsync(buffer.AsMemory(0, read), cancellationToken);
@@ -231,7 +231,7 @@ public sealed class ImagePreparationService
         if (!CryptographicOperations.FixedTimeEquals(actualDigest, expectedDigest))
         {
             throw new CryptographicException(
-                "The downloaded image does not match the digest in the verified publisher manifest. The partial file was discarded.");
+                "下载的镜像与已验证发行商清单中的摘要不一致。不完整文件已清理。");
         }
 
         cancellationToken.ThrowIfCancellationRequested();
@@ -248,14 +248,14 @@ public sealed class ImagePreparationService
         string? root = Path.GetPathRoot(temporaryPath);
         if (string.IsNullOrEmpty(root))
         {
-            throw new IOException("Could not determine free space for the download destination.");
+            throw new IOException("无法确定下载目标位置的可用空间。");
         }
 
         var drive = new DriveInfo(root);
         if (drive.IsReady && drive.AvailableFreeSpace < totalBytes.Value)
         {
             throw new IOException(
-                $"Not enough free space. The image is {totalBytes.Value / (1024d * 1024 * 1024):0.0} GiB.");
+                $"可用磁盘空间不足。镜像大小为 {totalBytes.Value / (1024d * 1024 * 1024):0.0} GiB。");
         }
     }
 
@@ -275,7 +275,7 @@ public sealed class ImagePreparationService
                 (!approvedPublisherHost && !redirectedToPublisherMirror))
             {
                 throw new InvalidOperationException(
-                    "The publisher download redirected outside its documented HTTPS source or approved host list.");
+                    "发行商下载重定向到了未记录的 HTTPS 来源或未批准的主机。");
             }
 
             using var request = new HttpRequestMessage(HttpMethod.Get, current);
@@ -293,13 +293,13 @@ public sealed class ImagePreparationService
             response.Dispose();
             if (location is null)
             {
-                throw new HttpRequestException("The publisher returned a redirect without a destination.");
+                throw new HttpRequestException("发行商重定向响应未包含目标地址。");
             }
 
             Uri next = location.IsAbsoluteUri ? location : new Uri(current, location);
             if (next.Scheme != Uri.UriSchemeHttps || next.Port != 443)
             {
-                throw new InvalidOperationException("The publisher download attempted to leave HTTPS.");
+                throw new InvalidOperationException("发行商下载尝试跳出 HTTPS。");
             }
 
             if (!approvedHosts.Contains(next.Host))
@@ -307,7 +307,7 @@ public sealed class ImagePreparationService
                 if (!allowPublisherSelectedMirror || redirectedToPublisherMirror)
                 {
                     throw new InvalidOperationException(
-                        "The publisher download redirected outside its documented HTTPS source or approved host list.");
+                        "发行商下载重定向到了未记录的 HTTPS 来源或未批准的主机。");
                 }
 
                 redirectedToPublisherMirror = true;
@@ -316,7 +316,7 @@ public sealed class ImagePreparationService
             current = next;
         }
 
-        throw new HttpRequestException("The official download source redirected too many times.");
+        throw new HttpRequestException("官方下载来源重定向次数过多。");
     }
 
     private static bool IsRedirect(HttpStatusCode statusCode) =>

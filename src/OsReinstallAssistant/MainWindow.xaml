@@ -1,7 +1,7 @@
 <Window x:Class="OsReinstallAssistant.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="OS Reinstall Assistant"
+        Title="系统重装助手"
         Width="920"
         Height="760"
         MinWidth="760"
@@ -19,8 +19,8 @@
         </Grid.RowDefinitions>
 
         <StackPanel Grid.Row="0" Margin="0,0,0,18">
-            <TextBlock Text="OS Reinstall Assistant" FontSize="28" FontWeight="SemiBold" Foreground="#172033" />
-            <TextBlock Text="Choose an operating system, prepare official media, and review the safe installation route."
+            <TextBlock Text="系统重装助手" FontSize="28" FontWeight="SemiBold" Foreground="#172033" />
+            <TextBlock Text="选择操作系统、准备官方镜像，并确认安全的安装流程。"
                        Margin="0,5,0,0" FontSize="14" Foreground="#55637A" TextWrapping="Wrap" />
         </StackPanel>
 
@@ -37,34 +37,34 @@
                 </Grid.RowDefinitions>
 
                 <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,14,0">
-                    <TextBlock Text="Operating system" FontWeight="SemiBold" />
+                    <TextBlock Text="操作系统" FontWeight="SemiBold" />
                     <ComboBox x:Name="OperatingSystemBox" SelectionChanged="SelectionChanged" />
                 </StackPanel>
                 <StackPanel Grid.Row="0" Grid.Column="1">
-                    <TextBlock Text="Version" FontWeight="SemiBold" />
+                    <TextBlock Text="版本" FontWeight="SemiBold" />
                     <ComboBox x:Name="VersionBox" SelectionChanged="SelectionChanged" />
                 </StackPanel>
                 <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,0,14,0">
-                    <TextBlock Text="Architecture" FontWeight="SemiBold" />
+                    <TextBlock Text="架构" FontWeight="SemiBold" />
                     <ComboBox x:Name="ArchitectureBox" SelectionChanged="SelectionChanged" />
                 </StackPanel>
                 <StackPanel Grid.Row="1" Grid.Column="1">
-                    <TextBlock Text="Desktop environment" FontWeight="SemiBold" />
+                    <TextBlock Text="桌面环境" FontWeight="SemiBold" />
                     <ComboBox x:Name="DesktopBox" SelectionChanged="SelectionChanged" />
                 </StackPanel>
                 <StackPanel Grid.Row="2" Grid.ColumnSpan="2">
-                    <TextBlock Text="Language preference" FontWeight="SemiBold" />
+                    <TextBlock Text="语言偏好" FontWeight="SemiBold" />
                     <ComboBox x:Name="LanguageBox">
-                        <ComboBoxItem Content="English (installer-time choice)" IsSelected="True" />
-                        <ComboBoxItem Content="Chinese Simplified (installer-time choice)" />
-                        <ComboBoxItem Content="Chinese Traditional (installer-time choice)" />
-                        <ComboBoxItem Content="Spanish (installer-time choice)" />
-                        <ComboBoxItem Content="French (installer-time choice)" />
-                        <ComboBoxItem Content="German (installer-time choice)" />
-                        <ComboBoxItem Content="Japanese (installer-time choice)" />
-                        <ComboBoxItem Content="Choose language during installation" />
+                        <ComboBoxItem Content="中文（简体，安装时选择）" IsSelected="True" />
+                        <ComboBoxItem Content="中文（繁体，安装时选择）" />
+                        <ComboBoxItem Content="英语（安装时选择）" />
+                        <ComboBoxItem Content="西班牙语（安装时选择）" />
+                        <ComboBoxItem Content="法语（安装时选择）" />
+                        <ComboBoxItem Content="德语（安装时选择）" />
+                        <ComboBoxItem Content="日语（安装时选择）" />
+                        <ComboBoxItem Content="安装时选择语言" />
                     </ComboBox>
-                    <TextBlock Text="Language and some desktop choices are preferences for the later installer; they do not customize the ISO."
+                    <TextBlock Text="语言和部分桌面环境选项由后续安装程序处理，不会改写已下载的 ISO 镜像。"
                                Margin="0,0,0,6" FontSize="12" Foreground="#55637A" TextWrapping="Wrap" />
                 </StackPanel>
             </Grid>
@@ -84,7 +84,7 @@
                     <RowDefinition Height="*" />
                     <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
-                <TextBlock Text="Preparation" FontSize="17" FontWeight="SemiBold" Foreground="#172033" />
+                <TextBlock Text="准备状态" FontSize="17" FontWeight="SemiBold" Foreground="#172033" />
                 <TextBox x:Name="StatusBox" Grid.Row="1" Margin="0,12,0,12" IsReadOnly="True"
                          TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" BorderThickness="0"
                          Background="#F8FAFD" Padding="12" FontFamily="Consolas" />
@@ -96,11 +96,11 @@
         </Border>
 
         <DockPanel Grid.Row="4" Margin="0,14,0,0" LastChildFill="False">
-            <Button x:Name="SourceButton" Content="Open official source" Click="OpenSourceClicked" />
-            <Button x:Name="PrimaryButton" DockPanel.Dock="Right" Content="Download and verify" MinWidth="180"
+            <Button x:Name="SourceButton" Content="打开官方下载页面" Click="OpenSourceClicked" />
+            <Button x:Name="PrimaryButton" DockPanel.Dock="Right" Content="下载并验证" MinWidth="180"
                     Background="{StaticResource AccentBrush}" Foreground="White" BorderThickness="0"
                     Click="PrimaryClicked" />
-            <Button x:Name="CancelButton" DockPanel.Dock="Right" Content="Cancel download" IsEnabled="False"
+            <Button x:Name="CancelButton" DockPanel.Dock="Right" Content="取消下载" IsEnabled="False"
                     Click="CancelClicked" />
         </DockPanel>
     </Grid>

@@ -61,7 +61,7 @@ public static class OpenPgpManifestVerifier
         }
 
         throw new CryptographicException(
-            "The checksum signature is invalid or was not made by a currently trusted distribution key.");
+            "校验清单签名无效，或不是由当前受信任的发行版密钥签名。");
     }
 
     private static IReadOnlyList<TrustedPublicKey> ReadPublicKeys(IReadOnlyList<byte[]> publicKeyData)
@@ -124,7 +124,7 @@ public static class OpenPgpManifestVerifier
 
         if (item is not PgpSignatureList signatureList)
         {
-            throw new InvalidDataException("The publisher signature file is not a supported OpenPGP signature.");
+            throw new InvalidDataException("发行商签名文件不是受支持的 OpenPGP 签名。");
         }
 
         var signatures = new List<PgpSignature>(signatureList.Count);
@@ -144,14 +144,14 @@ public static class OpenPgpManifestVerifier
         string[] lines = normalized.Split('\n');
         if (lines.Length < 4 || lines[0] != "-----BEGIN PGP SIGNED MESSAGE-----")
         {
-            throw new InvalidDataException("The publisher checksum is not an OpenPGP clear-signed manifest.");
+            throw new InvalidDataException("发行商校验清单不是 OpenPGP 明文签名格式。");
         }
 
         int bodyStart = Array.FindIndex(lines, 1, line => line.Length == 0);
         int signatureStart = Array.FindIndex(lines, 1, line => line == "-----BEGIN PGP SIGNATURE-----");
         if (bodyStart < 0 || signatureStart <= bodyStart)
         {
-            throw new InvalidDataException("The publisher clear-signed manifest is malformed.");
+            throw new InvalidDataException("发行商明文签名校验清单格式无效。");
         }
 
         var bodyLines = lines.Skip(bodyStart + 1).Take(signatureStart - bodyStart - 1).ToList();
@@ -180,7 +180,7 @@ public static class OpenPgpManifestVerifier
         int signatureStart = signedText.IndexOf("-----BEGIN PGP SIGNATURE-----", StringComparison.Ordinal);
         if (signatureStart < 0)
         {
-            throw new InvalidDataException("The publisher clear-signed manifest has no signature block.");
+            throw new InvalidDataException("发行商明文签名校验清单没有签名区块。");
         }
 
         return Encoding.UTF8.GetBytes(signedText[signatureStart..]);

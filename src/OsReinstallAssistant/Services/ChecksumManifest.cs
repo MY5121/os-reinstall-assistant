@@ -14,7 +14,7 @@ public sealed record ChecksumManifest(byte[] SignedPayload, byte[] ExpectedDiges
     {
         int digestLength = algorithm == HashAlgorithmName.SHA256 ? 64 :
             algorithm == HashAlgorithmName.SHA512 ? 128 :
-            throw new ArgumentOutOfRangeException(nameof(algorithm), "Only SHA-256 and SHA-512 checksums are accepted.");
+            throw new ArgumentOutOfRangeException(nameof(algorithm), "仅接受 SHA-256 和 SHA-512 校验摘要。");
 
         string manifest = new UTF8Encoding(encoderShouldEmitUTF8Identifier: false, throwOnInvalidBytes: true)
             .GetString(manifestBytes);
@@ -58,7 +58,7 @@ public sealed record ChecksumManifest(byte[] SignedPayload, byte[] ExpectedDiges
         }
 
         throw new InvalidDataException(
-            $"The signed checksum manifest does not contain the expected image '{expectedFileName}'.");
+            $"签名校验清单中不包含预期镜像“{expectedFileName}”。");
     }
 
     public static string ParseExpectedHash(byte[] manifestBytes, string expectedFileName, HashAlgorithmName algorithm) =>

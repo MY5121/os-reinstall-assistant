@@ -8,12 +8,12 @@ public static class WindowsRecoveryLauncher
     {
         if (!userConfirmed)
         {
-            throw new InvalidOperationException("Windows Recovery requires an explicit user confirmation.");
+            throw new InvalidOperationException("进入 Windows 恢复必须由用户明确确认。");
         }
 
         if (!OperatingSystem.IsWindows())
         {
-            throw new PlatformNotSupportedException("Windows Recovery is only available on Windows.");
+            throw new PlatformNotSupportedException("Windows 恢复仅可在 Windows 上使用。");
         }
 
         Process.Start(new ProcessStartInfo
